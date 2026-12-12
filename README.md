@@ -16,7 +16,7 @@
 
 ## 3. Double dispatch and new operations
 
-`Document.accept(visitor)` calls `element.accept(visitor)` on each element, and Java chooses the `accept` of the concrete element at runtime. Inside it, the compiler chooses the overload of `visitor.visit(this)` and Java runs that method on the actual visitor. The code that runs depends on both the element and the visitor, without using `instanceof`.
+The `Document.accept(visitor)` calls `element.accept(visitor)` on each element and Java chooses the `accept` of the concrete element at runtime. Then the compiler chooses the overload of `visitor.visit(this)` and Java runs that method on the actual visitor. The code that runs depends on both the element and the visitor, without using `instanceof`.
 
 Adding a new operation requires a new class that implements `DocumentVisitor`. `Document` and the elements only know the interface, so they do not change. `DocumentStatisticsVisitor` was added in this way, without changing `Document`, the elements or the exporters.
 
